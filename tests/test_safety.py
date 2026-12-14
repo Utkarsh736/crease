@@ -57,7 +57,7 @@ def test_non_public_addresses_are_refused(public_policy, address: str) -> None:
 def test_one_bad_address_in_the_answer_is_enough(local_policy) -> None:
     guard = EgressGuard(local_policy, StaticResolver({"127.0.0.1": [PUBLIC_IP, "10.0.0.7"]}))
 
-    with pytest.raises(UnsafeHost, match="10.0.0.7"):
+    with pytest.raises(UnsafeHost, match=r"10\.0\.0\.7"):
         guard.check("http://127.0.0.1:8765/index.html")
 
 

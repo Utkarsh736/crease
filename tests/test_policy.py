@@ -65,7 +65,7 @@ def test_loads_a_valid_policy(tmp_path: Path) -> None:
 
 
 def test_missing_file_is_reported_by_path(tmp_path: Path) -> None:
-    with pytest.raises(PolicyNotFound, match="missing.yaml"):
+    with pytest.raises(PolicyNotFound, match=r"missing\.yaml"):
         load_policy(tmp_path / "missing.yaml", today=TODAY)
 
 
@@ -73,7 +73,7 @@ def test_malformed_yaml_names_the_file(tmp_path: Path) -> None:
     path = tmp_path / "example.yaml"
     path.write_text("allow_paths: [unclosed\n", encoding="utf-8")
 
-    with pytest.raises(PolicyInvalid, match="example.yaml"):
+    with pytest.raises(PolicyInvalid, match=r"example\.yaml"):
         load_policy(path, today=TODAY)
 
 
