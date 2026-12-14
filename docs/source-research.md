@@ -56,7 +56,8 @@ terms, a licence or a person who says yes in writing. A site that serves
 
 Open a PR that fills in `policies/<source_id>.yaml` and answers these:
 
-1. Which pages or archives do we need? List path patterns, not just hosts.
+1. Which pages or archives do we need? Name the path patterns. A host alone is
+   too broad.
 2. What do the terms say about automated access? Quote the sentence and link it.
 3. Which licence covers the data, and what attribution does it require?
 4. What request rate does the site tolerate, and what does `robots.txt` say?

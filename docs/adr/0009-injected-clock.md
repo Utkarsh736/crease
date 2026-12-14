@@ -16,6 +16,6 @@ pass a fake that records waits and jumps time.
 ## Consequences
 
 - A 30 second backoff test runs in microseconds.
-- Tests assert the delay, not just that a retry happened.
+- Tests assert the exact delay a retry waited.
 - Every component that needs time declares it, which keeps hidden globals out
   of the pipeline.
