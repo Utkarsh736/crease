@@ -3,8 +3,9 @@
 A harness that collects cricket match data from sources that allow it, checks the
 result against cricket rules, and repairs its own selectors when a site changes.
 
-Status: M0. The contracts, decisions and a CLI stub exist. The fetching and
-extraction layers come next.
+Status: M0.5. The policy layer, egress guard, pacing, budget, fetcher and
+snapshot store exist and pass 100 tests without opening a socket. The scraper
+comes next.
 
 ## Why this exists
 
@@ -52,7 +53,7 @@ The details and the probe commands are in
 | Milestone | Scope | State |
 |---|---|---|
 | M0 | Contracts, ADRs, source research, CLI stub | done |
-| M0.5 | Policy gate, rate limiter, budget, snapshot store | next |
+| M0.5 | Policy gate, rate limiter, budget, snapshot store | done |
 | M1 | `cricket-core` models, Cricsheet parser, validators | planned |
 | M2 | Fixture site and a deterministic scraper | planned |
 | M3 | SQLite pipeline and idempotent upserts | planned |
@@ -69,9 +70,20 @@ Requires [uv](https://docs.astral.sh/uv/) and Python 3.12 or newer.
 ```sh
 uv sync
 uv run crease --version
+uv run crease doctor
 uv run pytest
 uv run ruff check .
 uv run mypy
+```
+
+`doctor` loads every policy and reports what would run. A source without a
+reviewed policy, or one whose terms review has expired, shows up as refused:
+
+```
+source        kind  policy        status
+------------  ----  ------------  ------
+cricsheet     bulk  1631c403e5a5  ready
+fixture_site  html  44114d6ca264  ready
 ```
 
 The test suite runs with sockets disabled. A test that needs the network marks
