@@ -27,6 +27,7 @@ characters of that hash become `policy_version`.
 | `license` | str or null | yes | SPDX or licence name when known |
 | `attribution` | str or null | yes | Required when the licence asks for it |
 | `robots_verdict` | enum | yes | `allow`, `deny`, `unknown`. Only `allow` runs |
+| `robots_sha256` | str or null | no | Hash of the robots.txt we judged, for provenance |
 | `allow_paths` | list[glob] | yes | Non-empty |
 | `deny_paths` | list[glob] | no | Deny wins over allow |
 | `max_requests_per_run` | int | yes | 1 to 10000 |
@@ -45,7 +46,7 @@ The loader returns a typed error and the runner exits non-zero when:
 2. `enabled` is false (reported as skipped, not an error).
 3. `robots_verdict` is not `allow`.
 4. `terms_retrieved_at` is more than 180 days old.
-5. `kind` is not `bulk` and `license` is null while `terms_url` is null.
+5. `license` is null while `terms_url` is null, unless the host is loopback.
 6. `min_delay_ms` is below 1000 for a non-loopback host.
 
 ## Gate rules
@@ -76,6 +77,7 @@ terms_notes: Generated from Cricsheet data inside this repository. No third part
 license: null
 attribution: null
 robots_verdict: allow
+robots_sha256: null
 allow_paths: ["/index.html", "/matches/*"]
 deny_paths: []
 max_requests_per_run: 20

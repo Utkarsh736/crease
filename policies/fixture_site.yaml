@@ -1,0 +1,26 @@
+source_id: fixture_site
+display_name: Crease fixture site
+enabled: true
+kind: html
+base_url: http://127.0.0.1:8765
+terms_url: null
+terms_retrieved_at: 2026-12-14
+terms_notes: >-
+  Generated from Cricsheet data inside this repository and served from
+  localhost. No third party is involved, so there is nothing to permit.
+license: null
+attribution: null
+robots_verdict: allow
+robots_sha256: null
+allow_paths:
+  - /index.html
+  - /matches/*
+deny_paths:
+  - /admin/*
+max_requests_per_run: 20
+max_requests_per_day: 100
+min_delay_ms: 0
+concurrency: 1
+max_redirects: 1
+max_response_bytes: 2000000
+user_agent: "crease/0.1 (+https://github.com/Utkarsh736/crease)"
